@@ -10,9 +10,9 @@ import {
   useRecentTransactions,
 } from '@/hooks';
 import { useAppStore } from '@/store';
-import { DashboardLayout, PageHeader } from '@/components/layout';
+import { DashboardLayout } from '@/components/layout';
 import { ContributionChart, CashflowChart } from '@/components/charts';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from '@/components/ui';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, PageHeader } from '@/components/ui';
 import { DataTable } from '@/components/tables';
 import { Badge } from '@/components/ui/badge';
 import { 
@@ -28,7 +28,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { formatCurrency, formatDate } from '@/lib/utils';
-import { Transaction } from '@/types';
+import { Transaction, TopContributor } from '@/types';
 
 export default function AdminDashboard() {
   const { selectedChamaId } = useAppStore();
@@ -246,7 +246,7 @@ export default function AdminDashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {memberStats.topContributors.map((contributor, index) => (
+              {memberStats.topContributors.map((contributor: TopContributor, index: number) => (
                 <div key={contributor.id} className="flex items-center gap-4">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
                     {index + 1}

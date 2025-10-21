@@ -91,6 +91,7 @@ export interface Transaction {
   description: string;
   status: 'completed' | 'pending' | 'failed';
   createdAt: string;
+  updatedAt: string;
 }
 
 export interface MpesaPayment {
@@ -135,6 +136,12 @@ export interface ChartData {
   label: string;
   value: number;
   date?: string;
+}
+
+export interface TopContributor {
+  id: string;
+  name: string;
+  amount: number;
 }
 
 export interface PaginatedResponse<T> {

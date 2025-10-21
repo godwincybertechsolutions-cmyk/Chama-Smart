@@ -12,4 +12,5 @@ export { Skeleton } from './skeleton';
 export { Toaster } from './toaster';
 export { EmptyState } from './empty-state';
 export { LoadingSpinner, PageLoader } from './loading-spinner';
+export { PageHeader } from './page-header';
 export { StatCard } from './stat-card';
