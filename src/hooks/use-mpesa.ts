@@ -35,7 +35,8 @@ export function usePaymentStatus(checkoutRequestID: string, enabled: boolean = t
       return response.data!;
     },
     enabled: enabled && !!checkoutRequestID,
-    refetchInterval: (data) => {
+    refetchInterval: (query) => {
+      const data = query.state.data;
       // Stop polling if payment is completed, failed, or cancelled
       if (data && (data.status === 'success' || data.status === 'failed' || data.status === 'cancelled')) {
         return false;

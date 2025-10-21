@@ -73,15 +73,15 @@ class ApiClient {
     };
   }
 
-  private getHeaders(customHeaders?: HeadersInit): HeadersInit {
-    const headers: HeadersInit = {
-      'Content-Type': 'application/json',
-      ...customHeaders,
-    };
+  private getHeaders(customHeaders?: HeadersInit): Headers {
+    const headers = new Headers(customHeaders);
+    if (!headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
 
     const token = this.getAuthToken();
     if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
+      headers.set('Authorization', `Bearer ${token}`);
     }
 
     return headers;
@@ -200,6 +200,42 @@ class ApiClient {
     }
   }
 
+  async download(endpoint: string, config?: RequestConfig): Promise<ApiResponse<Blob>> {
+    const url = this.buildURL(endpoint, config?.params);
+
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: this.getHeaders(config?.headers),
+        ...config,
+      });
+
+      if (!response.ok) {
+        return {
+          success: false,
+          error: {
+            message: 'Failed to download file',
+            code: String(response.status),
+          },
+        };
+      }
+
+      const blob = await response.blob();
+      return {
+        success: true,
+        data: blob,
+      };
+    } catch (error) {
+      return {
+        success: false,
+        error: {
+          message: error instanceof Error ? error.message : 'Network error',
+          code: 'NETWORK_ERROR',
+        },
+      };
+    }
+  }
+
   // File upload
   async uploadFile<T = any>(endpoint: string, file: File, fieldName: string = 'file'): Promise<ApiResponse<T>> {
     const url = this.buildURL(endpoint);
@@ -208,10 +244,10 @@ class ApiClient {
     
     try {
       const token = this.getAuthToken();
-      const headers: HeadersInit = {};
+      const headers = new Headers();
       
       if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
+        headers.set('Authorization', `Bearer ${token}`);
       }
       
       const response = await fetch(url, {

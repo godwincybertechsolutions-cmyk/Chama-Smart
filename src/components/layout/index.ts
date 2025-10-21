@@ -1,3 +1,3 @@
-export { TopNav } from './top-nav';
-export { SideNav } from './side-nav';
-export { DashboardLayout } from './dashboard-layout';
+export * from './dashboard-layout';
+export * from './side-nav';
+export * from './top-nav';

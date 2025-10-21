@@ -1,2 +1,1 @@
-export { FormField } from './form-field';
-export { PhoneInput } from './phone-input';
+export * from './form-field';
